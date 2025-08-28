@@ -19,7 +19,7 @@ class Book():
             self.inventory = self.inventory - quantity
             return True
         else:
-            print("موجودی کالا به اندازه سفارش شما نیست!")
+            print("The inventory is not as large as your order.")
             return False
 
 
@@ -72,11 +72,11 @@ def process_sale(book_to_sell, quantity_sold):
             'price': book_to_sell.price
         }
     
-        sales_records.append(sale_records)
-        print('فروش با موفقیت ثبت شد!')
+        sales_records.append(sale_record)
+        print('The sale was successfully recorded.') 
 
     else:
-        print('فروش ثبت نشد.')
+        print('Sale not recorded.')
 
 
 
@@ -95,7 +95,7 @@ def generate_sales_report(sales_records):
         total_revenue  += revenue_from_this_sale
 
 
-    print('------- گزارش فروش --------')
+    print('------- Sales report --------')
     print(f'Total number of books sold: {total_books_sold}')
     print(f'Total income: {total_revenue}')
 
@@ -111,7 +111,7 @@ books_list = []
 
 def show_menu():
 
-    print('\n---Bookstore menu')
+    print('\n--- Bookstore menu ---')
     print('1. add book')
     print('2. sale')
     print('3. search')
@@ -119,7 +119,7 @@ def show_menu():
     print('5. display all book')
     print('6. exit')
 
-    choice = input('Enter the item option number.')
+    choice = input('Enter the item option number: ')
 
     return choice
 
@@ -137,7 +137,7 @@ def add_new_book():
             new_book = Book(author, title, price, inventory)
             books_list.append(new_book)
 
-            print(f"\Book {title} added successfully.")
+            print(f"Book {title} added successfully.")
 
         except ValueError:
             print("Error! Price and inventory must be numbers. Try again.")
@@ -174,19 +174,21 @@ def sell_book():
             print(f'{index+1:} {book.title}, (author: {book.author})')
 
             try:
-                choice = input('Enter the desired book number: ')
-                if choice > len(found_books) or choice < 1:
-                    print('The input is invalid.')
+                choice = int(input('Enter the desired book number: '))
+                if 1 <= choice <= len(found_books):
+                    book_to_sell = found_books[choice - 1]
+                else:
+                    print('Invalid number.')
                     return
-                book_to_sell = found_books[choice - 1]
 
 
             except ValueError:
-                print('Just enter a number')
+                print('Invalid input. Please enter a number.')
+                return
             
 
     try:
-        quantity = int(input(f'How many of book {book_to_sell} do you want to sell?'))
+        quantity = int(input(f'How many of book ({book_to_sell.title}) do you want to sell?'))
         process_sale(book_to_sell, quantity)
 
     except ValueError:
@@ -197,7 +199,7 @@ def sell_book():
 
 def handle_search():
 
-    print("\n--- جستجوی کتاب ---")
+    print("\n--- Book search ---")
 
     term = input("enter search term: ")
     if not term:
@@ -207,7 +209,7 @@ def handle_search():
 
     while True:
         try:
-            choice = int(input('Choose what the search criteria are. 1.title , 2.author (just enter a number: )'))
+            choice = int(input('Choose what the search criteria are. 1.title , 2.author just enter a number:'))
 
             if choice == 1:
                 criteria = "title"
@@ -229,7 +231,7 @@ def handle_search():
     results = search(books_list, term, criteria)
 
 
-    print("\n--- نتایج جستجو ---")
+    print("\n--- Search results ---")
 
     if not results:
         print("No books were found matching your search.")
