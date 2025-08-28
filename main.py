@@ -1,4 +1,5 @@
-
+import tkinter as tk
+from tkinter import messagebox
 
 
 class Book():
@@ -47,7 +48,7 @@ def search(books_list, term, criteria):
 
         elif criteria == 'author':
             if search_term in book.author.lower():
-                found_books.append(search_term)
+                found_books.append(book)
         else:
             print("your term not found!")
 
@@ -65,7 +66,7 @@ def process_sale(book_to_sell, quantity_sold):
 
     if sale_successful:
 
-        sale_records = {
+        sale_record = {
             'title': book_to_sell.title,
             'quantity': quantity_sold,
             'price': book_to_sell.price
@@ -125,7 +126,7 @@ def show_menu():
 
 
 
-def add_new_book(author, title, price, inventory):
+def add_new_book():
         print("\n--- Add Book ---")
         try:
             author = input('author of book: ')
