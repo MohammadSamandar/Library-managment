@@ -30,7 +30,7 @@ class Book():
             self.inventory = self.inventory + amount
         else:
 
-            print("فقط باید عدد صحیح و غیر منفی وارد کنید!")
+            print("You only need to enter a non-negative integer.")
 
 
 
@@ -49,8 +49,7 @@ def search(books_list, term, criteria):
         elif criteria == 'author':
             if search_term in book.author.lower():
                 found_books.append(book)
-        else:
-            print("your term not found!")
+       
 
 
     return found_books
@@ -173,18 +172,18 @@ def sell_book():
 
             print(f'{index+1:} {book.title}, (author: {book.author})')
 
-            try:
-                choice = int(input('Enter the desired book number: '))
-                if 1 <= choice <= len(found_books):
-                    book_to_sell = found_books[choice - 1]
-                else:
-                    print('Invalid number.')
-                    return
-
-
-            except ValueError:
-                print('Invalid input. Please enter a number.')
+        try:
+            choice = int(input('Enter the desired book number: '))
+            if 1 <= choice <= len(found_books):
+                book_to_sell = found_books[choice - 1]
+            else:
+                print('Invalid number.')
                 return
+
+
+        except ValueError:
+            print('Invalid input. Please enter a number.')
+            return
             
 
     try:
